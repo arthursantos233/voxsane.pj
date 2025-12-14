@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voxsane - Apresentação</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a2e5a 0%, #1a5f7a 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Estilos dos slides */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            z-index: 10;
+        }
+
+        .slide.previous {
+            opacity: 0;
+            transform: translateY(-50px);
+            z-index: 1;
+        }
+
+        /* Controles de navegação */
+        .navigation {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 100;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 100;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #00b894, #00cec9);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Slide específico 1 */
+        .slide-1 h1 {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide-1 .highlight {
+            color: #00cec9;
+            font-weight: bold;
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #00cec9;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #00cec9 }
+        }
+
+        /* Slide específico 2 */
+        .slide-2 .impact-number {
+            font-size: 5rem;
+            color: #00b894;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .slide-2 .tagline {
+            font-size: 2.5rem;
+            max-width: 800px;
+            line-height: 1.4;
+        }
+
+        /* Slide específico 3 */
+        .slide-3 .problem-list {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .problem-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 20px;
+            width: 300px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .problem-item i {
+            font-size: 3rem;
+            color: #00b894;
+            margin-bottom: 1rem;
+        }
+
+        /* Slide específico 4 */
+        .slide-4 .logo-container {
+            margin-bottom: 3rem;
+        }
+
+        .voxsane-logo {
+            font-size: 5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(0, 184, 148, 0.5); }
+            to { text-shadow: 0 0 20px rgba(0, 184, 148, 0.8), 0 0 30px rgba(0, 184, 148, 0.6); }
+        }
+
+        .slide-4 .slogan {
+            font-size: 2.5rem;
+            max-width: 800px;
+            line-height: 1.4;
+        }
+
+        /* Slide específico 5 */
+        .slide-5 .business-model {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .model-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            width: 250px;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        .model-item:nth-child(2) {
+            transform: translateY(50px);
+        }
+
+        .model-item:nth-child(3) {
+            transform: translateX(50px);
+        }
+
+        /* Slide específico 6 */
+        .slide-6 .timeline {
+            display: flex;
+            align-items: center;
+            margin: 3rem 0;
+        }
+
+        .timeline-point {
+            width: 30px;
+            height: 30px;
+            background: #00b894;
+            border-radius: 50%;
+            position: relative;
+            animation: pulse 2s infinite;
+        }
+
+        .timeline-line {
+            width: 300px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 1rem;
+        }
+
+        .current-stage {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Slide específico 7 */
+        .slide-7 .vision-timeline {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 3rem;
+            gap: 2rem;
+        }
+
+        .year {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00cec9;
+        }
+
+        .growth-chart {
+            width: 400px;
+            height: 200px;
+            position: relative;
+            margin-top: 2rem;
+        }
+
+        .bar {
+            position: absolute;
+            bottom: 0;
+            width: 60px;
+            background: linear-gradient(to top, #00b894, #00cec9);
+            border-radius: 10px 10px 0 0;
+            opacity: 0;
+        }
+
+        /* Slide específico 8 */
+        .slide-8 .final-slogan {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #00b894, #00cec9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            min-width: 200px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Indicador de slide atual */
+        .slide-indicator {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 2rem;
+            }
+            
+            .slide-1 h1 {
+                font-size: 2.5rem;
+            }
+            
+            .slide-2 .impact-number {
+                font-size: 3rem;
+            }
+            
+            .slide-2 .tagline {
+                font-size: 1.8rem;
+            }
+            
+            .slide-3 .problem-list,
+            .slide-5 .business-model {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .problem-item, .model-item {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .growth-chart {
+                width: 300px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+    
+    <div class="slide-indicator" id="slideIndicator">Slide 1/8</div>
+    
+    <div class="presentation-container">
+        <!-- Slide 1 -->
+        <div class="slide slide-1 active" id="slide1">
+            <h1 class="typewriter">Excelente pergunta, <span class="highlight">sócio</span> 👏🔥</h1>
+            <p style="font-size: 2rem; margin-top: 2rem; max-width: 800px; line-height: 1.5;">
+                Apresentar uma startup como a <span class="highlight">Voxsane</span> é uma arte — você precisa <span class="highlight">vender a visão e o impacto</span>, não só o projeto.
+            </p>
+        </div>
+        
+        <!-- Slide 2 -->
+        <div class="slide slide-2" id="slide2">
+            <div class="impact-number">35 milhões</div>
+            <h2 class="tagline">"Hoje, mais de 35 milhões de brasileiros não têm acesso à água tratada. A Voxsane nasceu para mudar isso."</h2>
+        </div>
+        
+        <!-- Slide 3 -->
+        <div class="slide slide-3" id="slide3">
+            <h2 style="font-size: 3rem; margin-bottom: 1rem;">💡 O Problema</h2>
+            <p style="font-size: 1.5rem; max-width: 800px; margin-bottom: 2rem;">
+                "A falta de saneamento causa doenças, contamina o meio ambiente e impede o desenvolvimento das comunidades."
+            </p>
+            <div class="problem-list">
+                <div class="problem-item" id="problem1">
+                    <i class="fas fa-hospital"></i>
+                    <h3>Doenças</h3>
+                    <p>Problemas de saúde causados pela falta de saneamento</p>
+                </div>
+                <div class="problem-item" id="problem2">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Meio Ambiente</h3>
+                    <p>Contaminação de solos e recursos hídricos</p>
+                </div>
+                <div class="problem-item" id="problem3">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Desenvolvimento</h3>
+                    <p>Impedimento ao crescimento das comunidades</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4 -->
+        <div class="slide slide-4" id="slide4">
+            <div class="logo-container">
+                <div class="voxsane-logo">VOXSANE</div>
+            </div>
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">🚀 A Solução</h2>
+            <p class="slogan">
+                "A Voxsane desenvolve soluções acessíveis e sustentáveis para levar saneamento a quem mais precisa — em parceria com ONGs e comunidades."
+            </p>
+        </div>
+        
+        <!-- Slide 5 -->
+        <div class="slide slide-5" id="slide5">
+            <h2 style="font-size: 3rem; margin-bottom: 2rem;">💼 Modelo de Negócio</h2>
+            <p style="font-size: 1.5rem; max-width: 800px; margin-bottom: 2rem;">
+                Foco em criar valor social e financeiro
+            </p>
+            <div class="business-model">
+                <div class="model-item" id="model1">
+                    <i class="fas fa-handshake" style="font-size: 3rem; color: #00b894; margin-bottom: 1rem;"></i>
+                    <h3>Parcerias</h3>
+                    <p>Com ONGs e governos</p>
+                </div>
+                <div class="model-item" id="model2">
+                    <i class="fas fa-cogs" style="font-size: 3rem; color: #00b894; margin-bottom: 1rem;"></i>
+                    <h3>Tecnologias</h3>
+                    <p>Desenvolvimento próprio</p>
+                </div>
+                <div class="model-item" id="model3">
+                    <i class="fas fa-bullseye" style="font-size: 3rem; color: #00b894; margin-bottom: 1rem;"></i>
+                    <h3>Consultorias</h3>
+                    <p>Projetos de impacto</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 6 -->
+        <div class="slide slide-6" id="slide6">
+            <h2 style="font-size: 3rem; margin-bottom: 1rem;">🔧 Estágio Atual</h2>
+            <div class="current-stage">"Estamos na fase de pesquisa e planejamento"</div>
+            <div class="timeline">
+                <div class="timeline-point"></div>
+                <div class="timeline-line"></div>
+                <div class="timeline-point" style="background: rgba(255, 255, 255, 0.3);"></div>
+                <div class="timeline-line" style="background: rgba(255, 255, 255, 0.1);"></div>
+                <div class="timeline-point" style="background: rgba(255, 255, 255, 0.3);"></div>
+            </div>
+            <div style="margin-top: 2rem;">
+                <p style="font-size: 1.5rem; margin-bottom: 0.5rem;"><i class="fas fa-check-circle" style="color: #00b894;"></i> Validação com ONGs</p>
+                <p style="font-size: 1.5rem; margin-bottom: 0.5rem;"><i class="fas fa-search" style="color: #00b894;"></i> Busca por parceiros</p>
+                <p style="font-size: 1.5rem;"><i class="fas fa-code-branch" style="color: #00b894;"></i> Desenvolvimento inicial</p>
+            </div>
+        </div>
+        
+        <!-- Slide 7 -->
+        <div class="slide slide-7" id="slide7">
+            <h2 style="font-size: 3rem; margin-bottom: 1rem;">📈 Visão do Futuro</h2>
+            <p style="font-size: 2rem; max-width: 800px; margin-bottom: 2rem;">
+                "Até 2030, queremos ser referência nacional em soluções sustentáveis de saneamento."
+            </p>
+            <div class="vision-timeline">
+                <div class="year">2024</div>
+                <div style="font-size: 1.5rem;">→</div>
+                <div class="year">2030</div>
+            </div>
+            <div class="growth-chart">
+                <div class="bar" id="bar1" style="left: 50px; height: 80px;"></div>
+                <div class="bar" id="bar2" style="left: 130px; height: 120px;"></div>
+                <div class="bar" id="bar3" style="left: 210px; height: 180px;"></div>
+                <div class="bar" id="bar4" style="left: 290px; height: 200px;"></div>
+            </div>
+        </div>
+        
+        <!-- Slide 8 -->
+        <div class="slide slide-8" id="slide8">
+            <div class="final-slogan">VOXSANE</div>
+            <p style="font-size: 1.8rem; margin-bottom: 1rem;">Voz para o futuro do saneamento</p>
+            <h2 style="font-size: 2.5rem; margin: 2rem 0;">
+                "Junte-se a nós para transformar o Brasil."
+            </h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-globe" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                    <p>www.voxsane.com.br</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                    <p>contato@voxsane.com</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                    <p>(11) 99999-9999</p>
+                </div>
+            </div>
+            <p style="margin-top: 3rem; font-size: 1.2rem; opacity: 0.8;">Obrigado pela atenção! 😎</p>
+        </div>
+    </div>
+    
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+        <button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progress');
+        const slideIndicator = document.getElementById('slideIndicator');
+        
+        // Inicializar animações do primeiro slide
+        setTimeout(() => {
+            animateSlideElements();
+        }, 500);
+        
+        // Função para atualizar slide
+        function updateSlide() {
+            // Esconder todos os slides
+            slides.forEach(slide => {
+                slide.classList.remove('active', 'previous');
+            });
+            
+            // Mostrar slide atual
+            slides[currentSlide].classList.add('active');
+            
+            // Atualizar barra de progresso
+            const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+            
+            // Atualizar indicador
+            slideIndicator.textContent = `Slide ${currentSlide + 1}/${totalSlides}`;
+            
+            // Animar elementos do slide atual
+            setTimeout(() => {
+                animateSlideElements();
+            }, 300);
+        }
+        
+        // Função para animar elementos específicos de cada slide
+        function animateSlideElements() {
+            const current = slides[currentSlide];
+            
+            // Slide 3 - Problemas
+            if (currentSlide === 2) {
+                const problems = current.querySelectorAll('.problem-item');
+                problems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateY(0)';
+                        item.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    }, index * 300);
+                });
+            }
+            
+            // Slide 5 - Modelo de negócio
+            if (currentSlide === 4) {
+                const models = current.querySelectorAll('.model-item');
+                models.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translate(0, 0)';
+                        item.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    }, index * 300);
+                });
+            }
+            
+            // Slide 7 - Gráfico de crescimento
+            if (currentSlide === 6) {
+                const bars = current.querySelectorAll('.bar');
+                bars.forEach((bar, index) => {
+                    setTimeout(() => {
+                        bar.style.opacity = '1';
+                        bar.style.transition = 'opacity 0.5s ease, height 1s ease';
+                    }, index * 200);
+                });
+            }
+        }
+        
+        // Navegar para próximo slide
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                slides[currentSlide].classList.add('previous');
+                currentSlide++;
+                updateSlide();
+            }
+        });
+        
+        // Navegar para slide anterior
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+        
+        // Navegação por teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (currentSlide < totalSlides - 1) {
+                    slides[currentSlide].classList.add('previous');
+                    currentSlide++;
+                    updateSlide();
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            }
+        });
+        
+        // Navegação por swipe em dispositivos móveis
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            
+            if (touchEndX < touchStartX - swipeThreshold) {
+                // Swipe para esquerda - próximo slide
+                if (currentSlide < totalSlides - 1) {
+                    slides[currentSlide].classList.add('previous');
+                    currentSlide++;
+                    updateSlide();
+                }
+            }
+            
+            if (touchEndX > touchStartX + swipeThreshold) {
+                // Swipe para direita - slide anterior
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            }
+        }
+        
+        // Atualizar indicador inicial
+        updateSlide();
+    </script>
+</body>
+</html>
